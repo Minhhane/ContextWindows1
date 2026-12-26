@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  scrollbar-gutter: stable;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 15% 12%, var(--bg-glow-1), transparent 68%),
+    radial-gradient(ellipse 60% 55% at 88% 82%, var(--bg-glow-2), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 55% 45%, var(--bg-glow-3), transparent 70%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  backdrop-filter: blur(22px) saturate(155%);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel-strong {
+  background: var(--glass-fill-strong);
+  border: 1px solid var(--glass-border-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-subsurface {
+  background: var(--glass-fill-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel {
+    background: var(--glass-fill-strong);
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+/* Desktop >=1200px: 3 equal-height asymmetric columns matching mockup */
+@media (min-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: var(--pd-grid-cols, minmax(260px, 1fr) minmax(370px, 1.55fr) minmax(390px, 1.75fr));
+  }
+  .dashboard-shell-desktop {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .dashboard-grid-fill {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+}
+
+/* Tablet 768–1199px: 2 columns, AI Usage spans full width cleanly */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zone-center-tablet-span {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile <768px: 1 column stack, zero horizontal overflow */
+@media (max-width: 767px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes pd-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.pd-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--glass-fill-soft) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    var(--glass-fill-soft) 75%
+  );
+  background-size: 200% 100%;
+  animation: pd-shimmer 1.6s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-skeleton {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
